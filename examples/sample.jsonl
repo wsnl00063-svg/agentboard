@@ -1,0 +1,60 @@
+{"ts": "2026-01-15T09:00:00+00:00", "agent": "planner", "task": "weekly-digest", "step": "read_brief", "status": "ok", "duration_ms": 1044, "tokens": 749, "note": ""}
+{"ts": "2026-01-15T09:00:03+00:00", "agent": "planner", "task": "weekly-digest", "step": "split_tasks", "status": "ok", "duration_ms": 416, "tokens": 1631, "note": ""}
+{"ts": "2026-01-15T09:00:04+00:00", "agent": "planner", "task": "weekly-digest", "step": "assign_workers", "status": "ok", "duration_ms": 1229, "tokens": 2932, "note": ""}
+{"ts": "2026-01-15T09:00:06+00:00", "agent": "researcher", "task": "weekly-digest", "step": "search_web", "status": "ok", "duration_ms": 1489, "tokens": 607, "note": ""}
+{"ts": "2026-01-15T09:00:08+00:00", "agent": "researcher", "task": "weekly-digest", "step": "fetch_pages", "status": "error", "duration_ms": 997, "tokens": 2212, "note": "HTTP 429 from upstream, retry later"}
+{"ts": "2026-01-15T09:00:10+00:00", "agent": "researcher", "task": "weekly-digest", "step": "extract_facts", "status": "ok", "duration_ms": 440, "tokens": 904, "note": ""}
+{"ts": "2026-01-15T09:00:11+00:00", "agent": "researcher", "task": "weekly-digest", "step": "cross_check", "status": "ok", "duration_ms": 1640, "tokens": 3596, "note": ""}
+{"ts": "2026-01-15T09:00:14+00:00", "agent": "coder", "task": "weekly-digest", "step": "scaffold_repo", "status": "ok", "duration_ms": 780, "tokens": 1840, "note": ""}
+{"ts": "2026-01-15T09:00:16+00:00", "agent": "coder", "task": "weekly-digest", "step": "write_module", "status": "ok", "duration_ms": 1837, "tokens": 3556, "note": ""}
+{"ts": "2026-01-15T09:00:20+00:00", "agent": "coder", "task": "weekly-digest", "step": "write_tests", "status": "ok", "duration_ms": 1972, "tokens": 1032, "note": ""}
+{"ts": "2026-01-15T09:00:23+00:00", "agent": "coder", "task": "weekly-digest", "step": "run_tests", "status": "ok", "duration_ms": 726, "tokens": 6264, "note": ""}
+{"ts": "2026-01-15T09:00:25+00:00", "agent": "coder", "task": "weekly-digest", "step": "fix_failures", "status": "ok", "duration_ms": 2818, "tokens": 2245, "note": ""}
+{"ts": "2026-01-15T09:00:29+00:00", "agent": "reviewer", "task": "weekly-digest", "step": "lint", "status": "ok", "duration_ms": 1754, "tokens": 5507, "note": ""}
+{"ts": "2026-01-15T09:00:32+00:00", "agent": "reviewer", "task": "weekly-digest", "step": "security_scan", "status": "error", "duration_ms": 1220, "tokens": 4649, "note": "3 findings above severity threshold"}
+{"ts": "2026-01-15T09:00:35+00:00", "agent": "reviewer", "task": "weekly-digest", "step": "write_review", "status": "ok", "duration_ms": 879, "tokens": 439, "note": ""}
+{"ts": "2026-01-15T10:05:38+00:00", "agent": "planner", "task": "release-notes", "step": "read_brief", "status": "ok", "duration_ms": 852, "tokens": 5063, "note": ""}
+{"ts": "2026-01-15T10:05:40+00:00", "agent": "planner", "task": "release-notes", "step": "split_tasks", "status": "ok", "duration_ms": 2154, "tokens": 3378, "note": ""}
+{"ts": "2026-01-15T10:05:43+00:00", "agent": "planner", "task": "release-notes", "step": "assign_workers", "status": "ok", "duration_ms": 1169, "tokens": 5379, "note": ""}
+{"ts": "2026-01-15T10:05:47+00:00", "agent": "researcher", "task": "release-notes", "step": "search_web", "status": "ok", "duration_ms": 849, "tokens": 5781, "note": ""}
+{"ts": "2026-01-15T10:05:49+00:00", "agent": "researcher", "task": "release-notes", "step": "fetch_pages", "status": "error", "duration_ms": 805, "tokens": 1746, "note": "HTTP 429 from upstream, retry later"}
+{"ts": "2026-01-15T10:05:52+00:00", "agent": "researcher", "task": "release-notes", "step": "extract_facts", "status": "ok", "duration_ms": 2178, "tokens": 1203, "note": ""}
+{"ts": "2026-01-15T10:05:56+00:00", "agent": "researcher", "task": "release-notes", "step": "cross_check", "status": "ok", "duration_ms": 932, "tokens": 4581, "note": ""}
+{"ts": "2026-01-15T10:05:59+00:00", "agent": "coder", "task": "release-notes", "step": "scaffold_repo", "status": "ok", "duration_ms": 2275, "tokens": 6201, "note": ""}
+{"ts": "2026-01-15T10:06:04+00:00", "agent": "coder", "task": "release-notes", "step": "write_module", "status": "ok", "duration_ms": 1080, "tokens": 4232, "note": ""}
+{"ts": "2026-01-15T10:06:06+00:00", "agent": "coder", "task": "release-notes", "step": "write_tests", "status": "ok", "duration_ms": 1236, "tokens": 934, "note": ""}
+{"ts": "2026-01-15T10:06:08+00:00", "agent": "coder", "task": "release-notes", "step": "run_tests", "status": "ok", "duration_ms": 3169, "tokens": 1589, "note": ""}
+{"ts": "2026-01-15T10:06:13+00:00", "agent": "coder", "task": "release-notes", "step": "fix_failures", "status": "ok", "duration_ms": 761, "tokens": 2557, "note": ""}
+{"ts": "2026-01-15T10:06:14+00:00", "agent": "reviewer", "task": "release-notes", "step": "lint", "status": "ok", "duration_ms": 543, "tokens": 3278, "note": ""}
+{"ts": "2026-01-15T10:06:16+00:00", "agent": "reviewer", "task": "release-notes", "step": "security_scan", "status": "ok", "duration_ms": 1035, "tokens": 443, "note": ""}
+{"ts": "2026-01-15T10:06:20+00:00", "agent": "reviewer", "task": "release-notes", "step": "write_review", "status": "ok", "duration_ms": 783, "tokens": 5000, "note": ""}
+{"ts": "2026-01-15T10:37:22+00:00", "agent": "planner", "task": "docs-refresh", "step": "read_brief", "status": "ok", "duration_ms": 1842, "tokens": 1335, "note": ""}
+{"ts": "2026-01-15T10:37:25+00:00", "agent": "planner", "task": "docs-refresh", "step": "split_tasks", "status": "ok", "duration_ms": 1599, "tokens": 1682, "note": ""}
+{"ts": "2026-01-15T10:37:27+00:00", "agent": "planner", "task": "docs-refresh", "step": "assign_workers", "status": "ok", "duration_ms": 1944, "tokens": 2504, "note": ""}
+{"ts": "2026-01-15T10:37:30+00:00", "agent": "researcher", "task": "docs-refresh", "step": "search_web", "status": "ok", "duration_ms": 1285, "tokens": 2434, "note": ""}
+{"ts": "2026-01-15T10:37:33+00:00", "agent": "researcher", "task": "docs-refresh", "step": "fetch_pages", "status": "error", "duration_ms": 3165, "tokens": 1706, "note": "HTTP 429 from upstream, retry later"}
+{"ts": "2026-01-15T10:37:37+00:00", "agent": "researcher", "task": "docs-refresh", "step": "extract_facts", "status": "ok", "duration_ms": 919, "tokens": 4083, "note": ""}
+{"ts": "2026-01-15T10:37:38+00:00", "agent": "researcher", "task": "docs-refresh", "step": "cross_check", "status": "ok", "duration_ms": 1247, "tokens": 825, "note": ""}
+{"ts": "2026-01-15T10:37:40+00:00", "agent": "coder", "task": "docs-refresh", "step": "scaffold_repo", "status": "ok", "duration_ms": 2381, "tokens": 5192, "note": ""}
+{"ts": "2026-01-15T10:37:44+00:00", "agent": "coder", "task": "docs-refresh", "step": "write_module", "status": "ok", "duration_ms": 2199, "tokens": 826, "note": ""}
+{"ts": "2026-01-15T10:37:47+00:00", "agent": "coder", "task": "docs-refresh", "step": "write_tests", "status": "ok", "duration_ms": 850, "tokens": 5910, "note": ""}
+{"ts": "2026-01-15T10:37:48+00:00", "agent": "coder", "task": "docs-refresh", "step": "run_tests", "status": "ok", "duration_ms": 1865, "tokens": 1266, "note": ""}
+{"ts": "2026-01-15T10:37:53+00:00", "agent": "coder", "task": "docs-refresh", "step": "fix_failures", "status": "ok", "duration_ms": 2166, "tokens": 5704, "note": ""}
+{"ts": "2026-01-15T10:37:56+00:00", "agent": "reviewer", "task": "docs-refresh", "step": "lint", "status": "ok", "duration_ms": 1347, "tokens": 3674, "note": ""}
+{"ts": "2026-01-15T10:37:58+00:00", "agent": "reviewer", "task": "docs-refresh", "step": "security_scan", "status": "ok", "duration_ms": 5513, "tokens": 5428, "note": ""}
+{"ts": "2026-01-15T10:38:06+00:00", "agent": "reviewer", "task": "docs-refresh", "step": "write_review", "status": "ok", "duration_ms": 794, "tokens": 5711, "note": ""}
+{"ts": "2026-01-15T10:58:08+00:00", "agent": "planner", "task": "bug-triage", "step": "read_brief", "status": "ok", "duration_ms": 1978, "tokens": 4138, "note": ""}
+{"ts": "2026-01-15T10:58:10+00:00", "agent": "planner", "task": "bug-triage", "step": "split_tasks", "status": "ok", "duration_ms": 1481, "tokens": 3743, "note": ""}
+{"ts": "2026-01-15T10:58:12+00:00", "agent": "planner", "task": "bug-triage", "step": "assign_workers", "status": "skipped", "duration_ms": 0, "tokens": 0, "note": ""}
+{"ts": "2026-01-15T10:58:13+00:00", "agent": "researcher", "task": "bug-triage", "step": "search_web", "status": "ok", "duration_ms": 1123, "tokens": 3475, "note": ""}
+{"ts": "2026-01-15T10:58:15+00:00", "agent": "researcher", "task": "bug-triage", "step": "fetch_pages", "status": "ok", "duration_ms": 1184, "tokens": 4635, "note": ""}
+{"ts": "2026-01-15T10:58:18+00:00", "agent": "researcher", "task": "bug-triage", "step": "extract_facts", "status": "ok", "duration_ms": 701, "tokens": 2732, "note": ""}
+{"ts": "2026-01-15T10:58:20+00:00", "agent": "researcher", "task": "bug-triage", "step": "cross_check", "status": "ok", "duration_ms": 681, "tokens": 4450, "note": ""}
+{"ts": "2026-01-15T10:58:21+00:00", "agent": "coder", "task": "bug-triage", "step": "scaffold_repo", "status": "ok", "duration_ms": 2353, "tokens": 4393, "note": ""}
+{"ts": "2026-01-15T10:58:24+00:00", "agent": "coder", "task": "bug-triage", "step": "write_module", "status": "ok", "duration_ms": 949, "tokens": 4929, "note": ""}
+{"ts": "2026-01-15T10:58:26+00:00", "agent": "coder", "task": "bug-triage", "step": "write_tests", "status": "ok", "duration_ms": 1055, "tokens": 5461, "note": ""}
+{"ts": "2026-01-15T10:58:28+00:00", "agent": "coder", "task": "bug-triage", "step": "run_tests", "status": "ok", "duration_ms": 1097, "tokens": 2568, "note": ""}
+{"ts": "2026-01-15T10:58:31+00:00", "agent": "coder", "task": "bug-triage", "step": "fix_failures", "status": "skipped", "duration_ms": 0, "tokens": 0, "note": ""}
+{"ts": "2026-01-15T10:58:32+00:00", "agent": "reviewer", "task": "bug-triage", "step": "lint", "status": "ok", "duration_ms": 1379, "tokens": 999, "note": ""}
+{"ts": "2026-01-15T10:58:35+00:00", "agent": "reviewer", "task": "bug-triage", "step": "security_scan", "status": "error", "duration_ms": 2120, "tokens": 2917, "note": "3 findings above severity threshold"}
+{"ts": "2026-01-15T10:58:38+00:00", "agent": "reviewer", "task": "bug-triage", "step": "write_review", "status": "ok", "duration_ms": 1049, "tokens": 3366, "note": ""}

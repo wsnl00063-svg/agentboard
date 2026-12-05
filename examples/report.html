@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agentboard</title>
+<style>
+:root{--bg:#1a2130;--panel:#232c3f;--panel2:#2a3550;--line:#34415f;--text:#e8edf7;--mute:#8e9bb8;
+--accent:#5b8def;--ok:#3ecf8e;--err:#f0626f;--skip:#8e9bb8;--shadow:0 6px 24px rgba(8,12,22,.28)}
+[data-theme=light]{--bg:#eef1f7;--panel:#ffffff;--panel2:#f3f6fc;--line:#d8dfec;--text:#1e2638;--mute:#66728d;
+--accent:#3b6fe0;--ok:#1fa971;--err:#d94452;--skip:#8a95ad;--shadow:0 4px 16px rgba(40,60,100,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:20px;letter-spacing:.3px}h1 small{color:var(--mute);font-weight:400;margin-left:8px;font-size:12px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,.chip{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--accent)}
+.chip{display:inline-flex;gap:6px;align-items:center;user-select:none}
+.chip input{accent-color:var(--accent)}
+main{padding:20px 24px;display:grid;gap:16px;grid-template-columns:repeat(12,1fr);max-width:1280px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card h2{margin:0 0 12px;font-size:13px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.8px}
+.kpis{grid-column:span 12;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:26px;margin-top:2px}.kpi span{color:var(--mute);font-size:12px}
+.c6{grid-column:span 6}.c12{grid-column:span 12}.c4{grid-column:span 4}.c8{grid-column:span 8}
+@media(max-width:900px){.c6,.c4,.c8{grid-column:span 12}}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:12px}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.note{white-space:normal;color:var(--mute)}
+.bar{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.pill{padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.pill.ok{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.pill.error{background:color-mix(in srgb,var(--err) 18%,transparent);color:var(--err)}
+.pill.skipped{background:color-mix(in srgb,var(--skip) 20%,transparent);color:var(--skip)}
+.lane{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:6px 0}
+.lane label{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.track{position:relative;height:22px;background:var(--panel2);border-radius:6px}
+.seg{position:absolute;top:3px;height:16px;border-radius:4px;min-width:3px;opacity:.92}
+.seg:hover{opacity:1;outline:2px solid var(--text)}
+.legend{display:flex;gap:14px;color:var(--mute);font-size:12px;margin-top:10px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.hidden{display:none!important}
+.empty{color:var(--mute);padding:8px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">agentboard<small id="range"></small></h1>
+  <div class="ctl" id="ctl"></div>
+</header>
+<main id="main"></main>
+<script>
+const DATA = {"title": "agentboard · demo run", "summary": {"total_steps": 60, "by_status": {"ok": 53, "error": 5, "skipped": 2}, "success_rate": 0.9167, "total_tokens": 185614, "total_ms": 85328, "p50_ms": 1184.0, "p95_ms": 2818.0, "agents": {"coder": {"steps": 20, "errors": 0, "tokens": 66699, "total_ms": 31569, "p50_ms": 1236.0, "p95_ms": 2818.0, "success_rate": 1.0}, "planner": {"steps": 12, "errors": 0, "tokens": 32534, "total_ms": 15708, "p50_ms": 1229.0, "p95_ms": 2154.0, "success_rate": 1.0}, "researcher": {"steps": 16, "errors": 3, "tokens": 44970, "total_ms": 19635, "p50_ms": 997.0, "p95_ms": 3165.0, "success_rate": 0.8125}, "reviewer": {"steps": 12, "errors": 2, "tokens": 41411, "total_ms": 18416, "p50_ms": 1049.0, "p95_ms": 5513.0, "success_rate": 0.8333}}, "tasks": ["bug-triage", "docs-refresh", "release-notes", "weekly-digest"], "first_ts": "2026-01-15T09:00:00+00:00", "last_ts": "2026-01-15T10:58:38+00:00"}, "events": [{"ts": "2026-01-15T09:00:00+00:00", "agent": "planner", "task": "weekly-digest", "step": "read_brief", "status": "ok", "duration_ms": 1044, "tokens": 749, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:03+00:00", "agent": "planner", "task": "weekly-digest", "step": "split_tasks", "status": "ok", "duration_ms": 416, "tokens": 1631, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:04+00:00", "agent": "planner", "task": "weekly-digest", "step": "assign_workers", "status": "ok", "duration_ms": 1229, "tokens": 2932, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:06+00:00", "agent": "researcher", "task": "weekly-digest", "step": "search_web", "status": "ok", "duration_ms": 1489, "tokens": 607, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:08+00:00", "agent": "researcher", "task": "weekly-digest", "step": "fetch_pages", "status": "error", "duration_ms": 997, "tokens": 2212, "note": "HTTP 429 from upstream, retry later", "extra": {}}, {"ts": "2026-01-15T09:00:10+00:00", "agent": "researcher", "task": "weekly-digest", "step": "extract_facts", "status": "ok", "duration_ms": 440, "tokens": 904, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:11+00:00", "agent": "researcher", "task": "weekly-digest", "step": "cross_check", "status": "ok", "duration_ms": 1640, "tokens": 3596, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:14+00:00", "agent": "coder", "task": "weekly-digest", "step": "scaffold_repo", "status": "ok", "duration_ms": 780, "tokens": 1840, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:16+00:00", "agent": "coder", "task": "weekly-digest", "step": "write_module", "status": "ok", "duration_ms": 1837, "tokens": 3556, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:20+00:00", "agent": "coder", "task": "weekly-digest", "step": "write_tests", "status": "ok", "duration_ms": 1972, "tokens": 1032, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:23+00:00", "agent": "coder", "task": "weekly-digest", "step": "run_tests", "status": "ok", "duration_ms": 726, "tokens": 6264, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:25+00:00", "agent": "coder", "task": "weekly-digest", "step": "fix_failures", "status": "ok", "duration_ms": 2818, "tokens": 2245, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:29+00:00", "agent": "reviewer", "task": "weekly-digest", "step": "lint", "status": "ok", "duration_ms": 1754, "tokens": 5507, "note": "", "extra": {}}, {"ts": "2026-01-15T09:00:32+00:00", "agent": "reviewer", "task": "weekly-digest", "step": "security_scan", "status": "error", "duration_ms": 1220, "tokens": 4649, "note": "3 findings above severity threshold", "extra": {}}, {"ts": "2026-01-15T09:00:35+00:00", "agent": "reviewer", "task": "weekly-digest", "step": "write_review", "status": "ok", "duration_ms": 879, "tokens": 439, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:38+00:00", "agent": "planner", "task": "release-notes", "step": "read_brief", "status": "ok", "duration_ms": 852, "tokens": 5063, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:40+00:00", "agent": "planner", "task": "release-notes", "step": "split_tasks", "status": "ok", "duration_ms": 2154, "tokens": 3378, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:43+00:00", "agent": "planner", "task": "release-notes", "step": "assign_workers", "status": "ok", "duration_ms": 1169, "tokens": 5379, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:47+00:00", "agent": "researcher", "task": "release-notes", "step": "search_web", "status": "ok", "duration_ms": 849, "tokens": 5781, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:49+00:00", "agent": "researcher", "task": "release-notes", "step": "fetch_pages", "status": "error", "duration_ms": 805, "tokens": 1746, "note": "HTTP 429 from upstream, retry later", "extra": {}}, {"ts": "2026-01-15T10:05:52+00:00", "agent": "researcher", "task": "release-notes", "step": "extract_facts", "status": "ok", "duration_ms": 2178, "tokens": 1203, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:56+00:00", "agent": "researcher", "task": "release-notes", "step": "cross_check", "status": "ok", "duration_ms": 932, "tokens": 4581, "note": "", "extra": {}}, {"ts": "2026-01-15T10:05:59+00:00", "agent": "coder", "task": "release-notes", "step": "scaffold_repo", "status": "ok", "duration_ms": 2275, "tokens": 6201, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:04+00:00", "agent": "coder", "task": "release-notes", "step": "write_module", "status": "ok", "duration_ms": 1080, "tokens": 4232, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:06+00:00", "agent": "coder", "task": "release-notes", "step": "write_tests", "status": "ok", "duration_ms": 1236, "tokens": 934, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:08+00:00", "agent": "coder", "task": "release-notes", "step": "run_tests", "status": "ok", "duration_ms": 3169, "tokens": 1589, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:13+00:00", "agent": "coder", "task": "release-notes", "step": "fix_failures", "status": "ok", "duration_ms": 761, "tokens": 2557, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:14+00:00", "agent": "reviewer", "task": "release-notes", "step": "lint", "status": "ok", "duration_ms": 543, "tokens": 3278, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:16+00:00", "agent": "reviewer", "task": "release-notes", "step": "security_scan", "status": "ok", "duration_ms": 1035, "tokens": 443, "note": "", "extra": {}}, {"ts": "2026-01-15T10:06:20+00:00", "agent": "reviewer", "task": "release-notes", "step": "write_review", "status": "ok", "duration_ms": 783, "tokens": 5000, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:22+00:00", "agent": "planner", "task": "docs-refresh", "step": "read_brief", "status": "ok", "duration_ms": 1842, "tokens": 1335, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:25+00:00", "agent": "planner", "task": "docs-refresh", "step": "split_tasks", "status": "ok", "duration_ms": 1599, "tokens": 1682, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:27+00:00", "agent": "planner", "task": "docs-refresh", "step": "assign_workers", "status": "ok", "duration_ms": 1944, "tokens": 2504, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:30+00:00", "agent": "researcher", "task": "docs-refresh", "step": "search_web", "status": "ok", "duration_ms": 1285, "tokens": 2434, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:33+00:00", "agent": "researcher", "task": "docs-refresh", "step": "fetch_pages", "status": "error", "duration_ms": 3165, "tokens": 1706, "note": "HTTP 429 from upstream, retry later", "extra": {}}, {"ts": "2026-01-15T10:37:37+00:00", "agent": "researcher", "task": "docs-refresh", "step": "extract_facts", "status": "ok", "duration_ms": 919, "tokens": 4083, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:38+00:00", "agent": "researcher", "task": "docs-refresh", "step": "cross_check", "status": "ok", "duration_ms": 1247, "tokens": 825, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:40+00:00", "agent": "coder", "task": "docs-refresh", "step": "scaffold_repo", "status": "ok", "duration_ms": 2381, "tokens": 5192, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:44+00:00", "agent": "coder", "task": "docs-refresh", "step": "write_module", "status": "ok", "duration_ms": 2199, "tokens": 826, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:47+00:00", "agent": "coder", "task": "docs-refresh", "step": "write_tests", "status": "ok", "duration_ms": 850, "tokens": 5910, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:48+00:00", "agent": "coder", "task": "docs-refresh", "step": "run_tests", "status": "ok", "duration_ms": 1865, "tokens": 1266, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:53+00:00", "agent": "coder", "task": "docs-refresh", "step": "fix_failures", "status": "ok", "duration_ms": 2166, "tokens": 5704, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:56+00:00", "agent": "reviewer", "task": "docs-refresh", "step": "lint", "status": "ok", "duration_ms": 1347, "tokens": 3674, "note": "", "extra": {}}, {"ts": "2026-01-15T10:37:58+00:00", "agent": "reviewer", "task": "docs-refresh", "step": "security_scan", "status": "ok", "duration_ms": 5513, "tokens": 5428, "note": "", "extra": {}}, {"ts": "2026-01-15T10:38:06+00:00", "agent": "reviewer", "task": "docs-refresh", "step": "write_review", "status": "ok", "duration_ms": 794, "tokens": 5711, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:08+00:00", "agent": "planner", "task": "bug-triage", "step": "read_brief", "status": "ok", "duration_ms": 1978, "tokens": 4138, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:10+00:00", "agent": "planner", "task": "bug-triage", "step": "split_tasks", "status": "ok", "duration_ms": 1481, "tokens": 3743, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:12+00:00", "agent": "planner", "task": "bug-triage", "step": "assign_workers", "status": "skipped", "duration_ms": 0, "tokens": 0, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:13+00:00", "agent": "researcher", "task": "bug-triage", "step": "search_web", "status": "ok", "duration_ms": 1123, "tokens": 3475, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:15+00:00", "agent": "researcher", "task": "bug-triage", "step": "fetch_pages", "status": "ok", "duration_ms": 1184, "tokens": 4635, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:18+00:00", "agent": "researcher", "task": "bug-triage", "step": "extract_facts", "status": "ok", "duration_ms": 701, "tokens": 2732, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:20+00:00", "agent": "researcher", "task": "bug-triage", "step": "cross_check", "status": "ok", "duration_ms": 681, "tokens": 4450, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:21+00:00", "agent": "coder", "task": "bug-triage", "step": "scaffold_repo", "status": "ok", "duration_ms": 2353, "tokens": 4393, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:24+00:00", "agent": "coder", "task": "bug-triage", "step": "write_module", "status": "ok", "duration_ms": 949, "tokens": 4929, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:26+00:00", "agent": "coder", "task": "bug-triage", "step": "write_tests", "status": "ok", "duration_ms": 1055, "tokens": 5461, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:28+00:00", "agent": "coder", "task": "bug-triage", "step": "run_tests", "status": "ok", "duration_ms": 1097, "tokens": 2568, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:31+00:00", "agent": "coder", "task": "bug-triage", "step": "fix_failures", "status": "skipped", "duration_ms": 0, "tokens": 0, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:32+00:00", "agent": "reviewer", "task": "bug-triage", "step": "lint", "status": "ok", "duration_ms": 1379, "tokens": 999, "note": "", "extra": {}}, {"ts": "2026-01-15T10:58:35+00:00", "agent": "reviewer", "task": "bug-triage", "step": "security_scan", "status": "error", "duration_ms": 2120, "tokens": 2917, "note": "3 findings above severity threshold", "extra": {}}, {"ts": "2026-01-15T10:58:38+00:00", "agent": "reviewer", "task": "bug-triage", "step": "write_review", "status": "ok", "duration_ms": 1049, "tokens": 3366, "note": "", "extra": {}}]};
+const I18N = {
+  en:{steps:"Steps",success:"Success rate",tokens:"Tokens",p50:"Median step",p95:"p95 step",
+      timeline:"Timeline",agents:"Agents",status:"Status mix",slow:"Slowest steps",errors:"Errors",
+      agent:"Agent",task:"Task",step:"Step",dur:"Duration",note:"Note",errs:"Errors",
+      noerr:"No errors in this log 🎉",theme:"Theme",lang:"中文",modules:"Modules"},
+  zh:{steps:"步骤数",success:"成功率",tokens:"Token 用量",p50:"中位耗时",p95:"p95 耗时",
+      timeline:"时间线",agents:"各代理",status:"状态分布",slow:"最慢的步骤",errors:"错误列表",
+      agent:"代理",task:"任务",step:"步骤",dur:"耗时",note:"备注",errs:"错误数",
+      noerr:"这份日志里没有错误 🎉",theme:"主题",lang:"EN",modules:"模块"}
+};
+const H = location.hash;  // #zh / #light let you deep-link a view
+let lang = H.includes("zh") ? "zh" : H.includes("en") ? "en" : ((navigator.language||"").startsWith("zh") ? "zh" : "en");
+if (H.includes("light")) document.documentElement.dataset.theme = "light";
+const t = k => I18N[lang][k];
+const S = DATA.summary, E = DATA.events;
+const fmt = ms => ms>=1000 ? (ms/1000).toFixed(1)+"s" : Math.round(ms)+"ms";
+const esc = s => String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MODULES = ["kpi","timeline","agents","status","slow","errors"];
+const on = Object.fromEntries(MODULES.map(m=>[m,true]));
+const colors = {ok:"var(--ok)",error:"var(--err)",skipped:"var(--skip)"};
+
+function timeline(){
+  // idle gaps between steps are capped so long pauses do not squash the bars
+  const CAP = 2000; let cur = 0, prevEnd = null; const pos = [];
+  E.forEach(e=>{
+    const st = Date.parse(e.ts);
+    if (prevEnd!==null) cur += Math.min(CAP, Math.max(0, st-prevEnd));
+    pos.push([cur, e.duration_ms]); cur += e.duration_ms; prevEnd = st + e.duration_ms;
+  });
+  const span = Math.max(1, cur);
+  return Object.keys(S.agents).map(a=>{
+    const segs = E.map((e,i)=>e.agent!==a ? "" : (()=>{
+      const l=pos[i][0]/span*100, w=Math.max(.2,pos[i][1]/span*100);
+      return `<div class="seg" style="left:${l}%;width:${w}%;background:${colors[e.status]}" title="${esc(e.step)} · ${fmt(e.duration_ms)} · ${e.status}"></div>`;
+    })()).join("");
+    return `<div class="lane"><label>${esc(a)}</label><div class="track">${segs}</div></div>`;
+  }).join("") + `<div class="legend">${["ok","error","skipped"].map(s=>`<span><i class="dot" style="background:${colors[s]}"></i>${s}</span>`).join("")}<span>${lang==="zh"?"（空闲间隔最多按 2 秒绘制）":"(idle gaps drawn at most 2s)"}</span></div>`;
+}
+function render(){
+  document.documentElement.lang = lang;
+  document.getElementById("title").firstChild.nodeValue = DATA.title;
+  document.title = DATA.title;
+  document.getElementById("range").textContent = (S.first_ts||"").replace("T"," ").slice(0,16)+" → "+(S.last_ts||"").replace("T"," ").slice(0,16);
+  const ctl = document.getElementById("ctl");
+  ctl.innerHTML = MODULES.map(m=>`<label class="chip"><input type="checkbox" data-m="${m}" ${on[m]?"checked":""}>${t(m==="kpi"?"steps":m)}</label>`).join("")
+    + `<button id="theme">${t("theme")}</button><button id="lang">${t("lang")}</button>`;
+  ctl.querySelectorAll("input").forEach(i=>i.onchange=()=>{on[i.dataset.m]=i.checked;render()});
+  document.getElementById("theme").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="dark"?"light":"dark"};
+  document.getElementById("lang").onclick=()=>{lang=lang==="en"?"zh":"en";render()};
+
+  const kpi = [[t("steps"),S.total_steps],[t("success"),(S.success_rate*100).toFixed(1)+"%"],
+    [t("tokens"),S.total_tokens.toLocaleString()],[t("p50"),fmt(S.p50_ms)],[t("p95"),fmt(S.p95_ms)]];
+  const rows = Object.entries(S.agents).map(([n,a])=>`<tr><td>${esc(n)}</td><td class="n">${a.steps}</td><td class="n">${a.errors}</td><td class="n">${(a.success_rate*100).toFixed(0)}%</td><td class="n">${fmt(a.p95_ms)}</td><td class="n">${a.tokens.toLocaleString()}</td></tr>`).join("");
+  const slow = [...E].sort((a,b)=>b.duration_ms-a.duration_ms).slice(0,8).map(e=>`<tr><td>${esc(e.agent)}</td><td>${esc(e.step)}</td><td class="n">${fmt(e.duration_ms)}</td><td><span class="pill ${e.status}">${e.status}</span></td></tr>`).join("");
+  const errs = E.filter(e=>e.status==="error");
+  const tot = S.total_steps||1;
+  const bars = ["ok","error","skipped"].map(s=>`<i style="width:${S.by_status[s]/tot*100}%;background:${colors[s]}"></i>`).join("");
+  const mix = ["ok","error","skipped"].map(s=>`<tr><td><span class="pill ${s}">${s}</span></td><td class="n">${S.by_status[s]}</td><td class="n">${(S.by_status[s]/tot*100).toFixed(1)}%</td></tr>`).join("");
+
+  document.getElementById("main").innerHTML =
+   `<div class="kpis ${on.kpi?"":"hidden"}">${kpi.map(([l,v])=>`<div class="kpi"><span>${l}</span><b>${v}</b></div>`).join("")}</div>`
+  +`<section class="card c12 ${on.timeline?"":"hidden"}"><h2>${t("timeline")}</h2>${timeline()}</section>`
+  +`<section class="card c8 ${on.agents?"":"hidden"}"><h2>${t("agents")}</h2><table><tr><th>${t("agent")}</th><th class="n">${t("steps")}</th><th class="n">${t("errs")}</th><th class="n">OK</th><th class="n">p95</th><th class="n">${t("tokens")}</th></tr>${rows}</table></section>`
+  +`<section class="card c4 ${on.status?"":"hidden"}"><h2>${t("status")}</h2><div class="bar">${bars}</div><table style="margin-top:12px">${mix}</table></section>`
+  +`<section class="card c6 ${on.slow?"":"hidden"}"><h2>${t("slow")}</h2><table><tr><th>${t("agent")}</th><th>${t("step")}</th><th class="n">${t("dur")}</th><th></th></tr>${slow}</table></section>`
+  +`<section class="card c6 ${on.errors?"":"hidden"}"><h2>${t("errors")} (${errs.length})</h2>${errs.length?`<table><tr><th>${t("agent")}</th><th>${t("step")}</th><th>${t("note")}</th></tr>${errs.map(e=>`<tr><td>${esc(e.agent)}</td><td>${esc(e.step)}</td><td class="note">${esc(e.note)}</td></tr>`).join("")}</table>`:`<div class="empty">${t("noerr")}</div>`}</section>`;
+}
+render();
+</script>
+</body>
+</html>

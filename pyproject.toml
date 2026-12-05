@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentboard"
+version = "0.1.0"
+description = "Zero-dependency dashboard and CLI for AI agent run logs (JSONL -> single-file HTML report)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["ai-agents", "observability", "dashboard", "jsonl", "llm"]
+
+[project.scripts]
+agentboard = "agentboard.cli:main"
+
+[tool.setuptools]
+packages = ["agentboard"]
+
+[tool.setuptools.package-data]
+agentboard = ["template.html"]
