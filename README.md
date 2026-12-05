@@ -7,6 +7,9 @@
 
 [English](#english) · [中文](#中文)
 
+[![ci](https://github.com/wsnl00063-svg/agentboard/actions/workflows/ci.yml/badge.svg)](https://github.com/wsnl00063-svg/agentboard/actions/workflows/ci.yml)
+[Live demo](https://wsnl00063-svg.github.io/agentboard/) · [在线演示](https://wsnl00063-svg.github.io/agentboard/)
+
 ![dark theme](docs/screenshot-dark-en.png)
 
 </div>
@@ -20,6 +23,8 @@
 - **Modular**: every panel has its own switch; dark / light theme; English / 中文 UI.
 - **Agent-friendly**: a 2-line `Recorder` so any script or agent can emit events.
 - **Safe to share**: the report is one static file; event text is escaped; nothing leaves your machine.
+
+Live demo: https://wsnl00063-svg.github.io/agentboard/
 
 ### Quick start
 
@@ -90,6 +95,8 @@ MIT — see [LICENSE](LICENSE).
 - **模块化**：每个面板都有独立开关；深色 / 浅色主题；中文 / English 界面。
 - **对代理友好**：两行代码的 `Recorder`，任何脚本或代理都能写日志。
 - **方便分享**：报告就是一个静态文件，事件文本已做转义，数据不会离开你的电脑。
+
+在线演示：https://wsnl00063-svg.github.io/agentboard/
 
 ### 快速开始
 
